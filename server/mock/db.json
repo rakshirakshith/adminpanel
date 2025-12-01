@@ -1,0 +1,20 @@
+{
+  "stats": { "students": 3, "courses": 2, "payments": 4, "enrollments": 5 },
+  "users": [
+    { "_id": "s1", "name": "Alice", "email": "alice@example.com", "phone": "9991110001" },
+    { "_id": "s2", "name": "Bob", "email": "bob@example.com", "phone": "9991110002" },
+    { "_id": "s3", "name": "Charlie", "email": "charlie@example.com", "phone": "9991110003" }
+  ],
+  "courses": [
+    { "_id": "c1", "title": "React Basics", "description": "Intro to React", "price": "499" },
+    { "_id": "c2", "title": "Node & Express", "description": "Backend fundamentals", "price": "699" }
+  ],
+  "enrollments": [
+    { "_id": "e1", "studentId": "s1", "courseId": "c1", "status": "active" },
+    { "_id": "e2", "studentId": "s2", "courseId": "c1", "status": "completed" }
+  ],
+  "payments": [
+    { "_id": "p1", "studentId": "s1", "courseId": "c1", "amount": "499", "status": "paid" },
+    { "_id": "p2", "studentId": "s2", "courseId": "c1", "amount": "499", "status": "paid" }
+  ]
+}
