@@ -1,20 +1,130 @@
 {
-  "stats": { "students": 3, "courses": 2, "payments": 4, "enrollments": 5 },
+  "stats": {
+    "students": 3,
+    "courses": 2,
+    "payments": 4,
+    "enrollments": 5
+  },
   "users": [
-    { "_id": "s1", "name": "Alice", "email": "alice@example.com", "phone": "9991110001" },
-    { "_id": "s2", "name": "Bob", "email": "bob@example.com", "phone": "9991110002" },
-    { "_id": "s3", "name": "Charlie", "email": "charlie@example.com", "phone": "9991110003" }
+    {
+      "_id": "s1",
+      "name": "Alice",
+      "email": "alice@example.com",
+      "phone": "9991110001",
+      "id": "6511"
+    },
+    {
+      "_id": "s2",
+      "name": "Bob",
+      "email": "bob@example.com",
+      "phone": "9991110002",
+      "id": "e6c0"
+    },
+    {
+      "_id": "s3",
+      "name": "Charlie",
+      "email": "charlie@example.com",
+      "phone": "9991110003",
+      "id": "119b"
+    }
   ],
   "courses": [
-    { "_id": "c1", "title": "React Basics", "description": "Intro to React", "price": "499" },
-    { "_id": "c2", "title": "Node & Express", "description": "Backend fundamentals", "price": "699" }
+    {
+      "_id": "c1",
+      "title": "React Basics",
+      "description": "Intro to React",
+      "price": "499",
+      "id": "25c3"
+    },
+    {
+      "_id": "c2",
+      "title": "Node & Express",
+      "description": "Backend fundamentals",
+      "price": "699",
+      "id": "57a0"
+    },
+    {
+      "id": "7038",
+      "_id": "",
+      "title": "python",
+      "description": "python for beginers\n",
+      "price": "600"
+    }
   ],
   "enrollments": [
-    { "_id": "e1", "studentId": "s1", "courseId": "c1", "status": "active" },
-    { "_id": "e2", "studentId": "s2", "courseId": "c1", "status": "completed" }
+    {
+      "_id": "e1",
+      "studentId": "s1",
+      "courseId": "c1",
+      "status": "active",
+      "id": "8ba6"
+    },
+    {
+      "_id": "e2",
+      "studentId": "s2",
+      "courseId": "c1",
+      "status": "completed",
+      "id": "ad92"
+    },
+    {
+      "id": "eb7f",
+      "studentId": "s2",
+      "courseId": "25c3",
+      "createdAt": "2025-12-03T13:16:18.325Z"
+    },
+    {
+      "id": "dc83",
+      "studentId": "s1",
+      "courseId": "57a0",
+      "createdAt": "2025-12-03T13:20:49.949Z"
+    },
+    {
+      "id": "8c9e",
+      "studentId": "s1",
+      "courseId": "7038",
+      "createdAt": "2025-12-03T13:37:41.754Z"
+    }
   ],
   "payments": [
-    { "_id": "p1", "studentId": "s1", "courseId": "c1", "amount": "499", "status": "paid" },
-    { "_id": "p2", "studentId": "s2", "courseId": "c1", "amount": "499", "status": "paid" }
+    {
+      "_id": "p1",
+      "studentId": "s1",
+      "courseId": "c1",
+      "amount": "499",
+      "status": "paid",
+      "id": "c199"
+    },
+    {
+      "_id": "p2",
+      "studentId": "s2",
+      "courseId": "c1",
+      "amount": "499",
+      "status": "paid",
+      "id": "676f"
+    },
+    {
+      "id": "31b3",
+      "enrollmentId": "eb7f",
+      "studentId": "s2",
+      "amount": "499",
+      "method": "cod",
+      "createdAt": "2025-12-03T13:16:18.364Z"
+    },
+    {
+      "id": "880f",
+      "enrollmentId": "dc83",
+      "studentId": "s1",
+      "amount": "699",
+      "method": "cod",
+      "createdAt": "2025-12-03T13:20:49.966Z"
+    },
+    {
+      "id": "df47",
+      "enrollmentId": "8c9e",
+      "studentId": "s1",
+      "amount": "600",
+      "method": "cod",
+      "createdAt": "2025-12-03T13:37:41.777Z"
+    }
   ]
 }

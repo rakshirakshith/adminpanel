@@ -1,13 +1,86 @@
 /* client/src/index.css */
-/* Using the new Tailwind Vite plugin this import works */
-@import "tailwindcss";
 
-/* small global tweaks */
-html, body, #root {
-  height: 100%;
+/* === Base / Font === */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root{
+  --bg: #f8fafc;
+  --card: rgba(255,255,255,0.18);
+  --glass-border: rgba(255,255,255,0.25);
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #4F46E5;
 }
 
-body {
-  @apply bg-gray-50 text-gray-800;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+.dark {
+  --bg: #0b1220;
+  --card: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.06);
+  --text: #e6eef8;
+  --muted: #94a3b8;
+  --accent: #8b5cf6;
 }
+
+html,body,#root {
+  height:100%;
+  margin:0;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,var(--bg), rgba(255,255,255,0.02));
+  color: var(--text);
+}
+
+/* Tailwind utility reset (if using tailwind this file sits after tailwind's layers) */
+/* === Glass UI Utilities === */
+
+.glass-card {
+  background: var(--card);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px) saturate(1.05);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(9,10,13,0.06);
+}
+
+.glass-button {
+  background: linear-gradient(180deg, rgba(79,70,229,0.88), rgba(99,102,241,0.95));
+  color: white;
+  transition: transform .16s ease, box-shadow .16s ease, opacity .12s;
+  box-shadow: 0 6px 16px rgba(79,70,229,0.12);
+  border-radius: 10px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.glass-button:active { transform: translateY(1px); }
+.glass-button:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(79,70,229,0.16); opacity: 0.98; }
+
+/* hover lift */
+.glass-hover {
+  transition: transform .18s cubic-bezier(.2,.9,.2,1), box-shadow .18s;
+}
+.glass-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(2,6,23,0.12); }
+
+/* focus rings for accessibility */
+.input-focus:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
+  border-color: rgba(99,102,241,0.9);
+}
+
+/* subtle entrance */
+.fade-in {
+  animation: enter .36s ease both;
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px) scale(.998); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* small utility */
+.centered {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* small text helpers */
+.muted { color: var(--muted); font-size: .95rem; }

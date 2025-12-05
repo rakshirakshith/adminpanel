@@ -1,12 +1,7 @@
 // client/src/App.jsx
 import React from "react";
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Link,
-  Navigate,
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 
 import AdminLayout from "./pages/Admin/AdminLayout";
 import AdminDashboard from "./pages/Admin/Dashboard";
@@ -14,51 +9,20 @@ import Courses from "./pages/Admin/Courses";
 import Students from "./pages/Admin/Students";
 import Payments from "./pages/Admin/Payments";
 import Enrollments from "./pages/Admin/Enrollments";
+import ProtectedRoute from "./components/ProtectedRoute";
 
-import AppToaster from "./components/AppToaster";
+// USER IMPORTS
+import UserLayout from "./components/UserLayout/UserLayout";
+import Home from "./pages/User/Home";
+import CoursesList from "./pages/User/CoursesList";
+import CourseDetails from "./pages/User/CourseDetails";
+import LoginUser from "./pages/User/LoginUser";
+import StudentDashboard from "./pages/User/StudentDashboard";
+import EnrollPay from "./pages/User/EnrollPay";
+import Receipt from "./pages/User/Receipt";
+import StudentProfile from "./pages/User/StudentProfile";
 
-/* ------------------------------------------------------------------
-   Protected Admin Route
-------------------------------------------------------------------- */
-function ProtectedAdminRoute({ children }) {
-  const token = localStorage.getItem("adminToken");
-  if (!token) return <Navigate to="/admin/login" replace />;
-  return children;
-}
-
-/* ------------------------------------------------------------------
-   TEMPORARY ADMIN LOGIN (Varun will replace)
-------------------------------------------------------------------- */
-function AdminLogin() {
-  const doLogin = () => {
-    localStorage.setItem("adminToken", "dev-admin-token");
-    window.location.href = "/admin";
-  };
-
-  return (
-    <div style={{ padding: 20 }}>
-      <h2>Admin Login (temporary)</h2>
-      <p>Varun will implement the real login later.</p>
-      <button
-        onClick={doLogin}
-        style={{
-          padding: "8px 12px",
-          background: "#2563eb",
-          color: "white",
-          borderRadius: "6px",
-          border: "none",
-        }}
-      >
-        Admin Login (dev)
-      </button>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------
-   Regular Home and User Login (temporary)
-------------------------------------------------------------------- */
-function Login() {
+function AdminLoginPlaceholder() {
   const doLogin = () => {
     localStorage.setItem("token", "dev-token");
     window.location.href = "/admin";
@@ -66,57 +30,51 @@ function Login() {
 
   return (
     <div style={{ padding: 20 }}>
-      <h2>User Login (temporary)</h2>
-      <p>Will be replaced by Varun later.</p>
-      <button
-        onClick={doLogin}
-        style={{
-          padding: "8px 12px",
-          background: "#2563eb",
-          color: "white",
-          borderRadius: "6px",
-          border: "none",
-        }}
-      >
+      <h2>Admin Login (placeholder)</h2>
+      <p>Varun will implement real authentication. This is temporary.</p>
+      <button onClick={doLogin} style={{ padding: "8px 12px" }}>
         Login
       </button>
     </div>
   );
 }
 
-function Home() {
-  return (
-    <div style={{ padding: 20 }}>
-      <h1>Institute Portal</h1>
-      <p>
-        <Link to="/admin">Go to Admin Panel</Link>
-      </p>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------
-   MAIN APP COMPONENT
-------------------------------------------------------------------- */
 export default function App() {
   return (
     <BrowserRouter>
-      <AppToaster /> {/* 🔥 Toaster visible everywhere */}
+      <Toaster position="top-right" />
 
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
+        {/* ---------------------------
+             USER ROUTES (PUBLIC)
+         --------------------------- */}
+        <Route path="/" element={<UserLayout />}>
+          {/* Home */}
+          <Route index element={<Home />} />
 
-        {/* Admin Login */}
-        <Route path="/admin/login" element={<AdminLogin />} />
+          {/* Course Pages */}
+          <Route path="courses" element={<CoursesList />} />
+          <Route path="courses/:id" element={<CourseDetails />} />
 
-        {/* Protected Admin Panel */}
+          {/* Login */}
+          <Route path="user/login" element={<LoginUser />} />
+
+          {/* Student Pages */}
+          <Route path="student/dashboard" element={<StudentDashboard />} />
+          <Route path="student/enrollpay" element={<EnrollPay />} />
+          <Route path="student/receipt/:paymentId" element={<Receipt />} />
+          <Route path="student/profile" element={<StudentProfile />} />
+        </Route>
+
+        {/* ---------------------------
+             ADMIN ROUTES
+         --------------------------- */}
         <Route
           path="/admin"
           element={
-            <ProtectedAdminRoute>
+            <ProtectedRoute>
               <AdminLayout />
-            </ProtectedAdminRoute>
+            </ProtectedRoute>
           }
         >
           <Route index element={<AdminDashboard />} />
@@ -126,11 +84,11 @@ export default function App() {
           <Route path="enrollments" element={<Enrollments />} />
         </Route>
 
+        {/* Temporary Admin Login */}
+        <Route path="/admin-login" element={<AdminLoginPlaceholder />} />
+
         {/* 404 */}
-        <Route
-          path="*"
-          element={<div style={{ padding: 20 }}>404 - Not Found</div>}
-        />
+        <Route path="*" element={<div style={{ padding: 20 }}>404 - Not found</div>} />
       </Routes>
     </BrowserRouter>
   );
